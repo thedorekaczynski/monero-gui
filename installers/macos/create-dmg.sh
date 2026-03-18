@@ -78,13 +78,13 @@ if [[ -z "$VERSION" ]]; then
 fi
 
 ARCH=$(uname -m)
-ARCH_LABEL=$([[ "$ARCH" == "arm64" ]] && echo "arm64" || echo "x64")
+ARCH_LABEL=$([[ "$ARCH" == "arm64" ]] && echo "armv8" || echo "x64")
 
 if [[ -z "$OUTPUT_DMG" ]]; then
     if [[ -n "$VERSION" ]]; then
-        OUTPUT_DMG="monero-gui-v${VERSION}-macos-${ARCH_LABEL}.dmg"
+        OUTPUT_DMG="monero-gui-mac-${ARCH_LABEL}-v${VERSION}.dmg"
     else
-        OUTPUT_DMG="monero-gui-macos-${ARCH_LABEL}.dmg"
+        OUTPUT_DMG="monero-gui-mac-${ARCH_LABEL}.dmg"
     fi
 fi
 

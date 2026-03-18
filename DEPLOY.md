@@ -38,7 +38,7 @@ make deploy
 
 You can check if this step worked by using `codesign -dvvv monero-wallet-gui.app`
 
-3. `hdiutil create -fs HFS+ -srcfolder monero-gui-v0.X.Y.Z -volname monero-wallet-gui monero-gui-mac-x64-v0.X.Y.Z.dmg`
+3. `./installers/macos/create-dmg.sh` (creates a drag-to-install DMG with Applications symlink)
 
 4. `xcrun notarytool submit monero-gui-mac-x64-v0.X.Y.Z.dmg --apple-id email@address.org --team-id XXXXXXXXXX`
 
