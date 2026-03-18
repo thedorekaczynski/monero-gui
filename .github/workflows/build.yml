@@ -109,10 +109,14 @@ jobs:
     - name: create .tar
       run: tar -cf monero-wallet-gui.tar monero-wallet-gui.app
       working-directory: build/bin
+    - name: create .dmg
+      run: ./installers/macos/create-dmg.sh --app build/bin/monero-wallet-gui.app
     - uses: actions/upload-artifact@v4
       with:
         name: ${{ github.job }}
-        path: build/bin/monero-wallet-gui.tar
+        path: |
+          build/bin/monero-wallet-gui.tar
+          monero-gui-*.dmg
 
   docker-linux-static:
     runs-on: ubuntu-22.04
